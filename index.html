@@ -103,13 +103,14 @@
         var links = [
           ['Official version', 'https://frzyc.github.io/genshin-optimizer/'],
           ['frzyc on GitHub', 'https://github.com/frzyc/genshin-optimizer'],
+          ['License (MIT)', './LICENSE.txt'],
         ]
         window.addEventListener('load', function () {
           alert(
             paragraphs
               .concat(
                 links.map(function (l) {
-                  return l[0] + ': ' + l[1]
+                  return l[0] + ': ' + new URL(l[1], location.href).href
                 })
               )
               .join('\n\n')
