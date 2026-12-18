@@ -42,6 +42,15 @@
       .go-ad-wrapper {
         display: none !important;
       }
+      /* Collapse the box around the hidden ad as well, otherwise it keeps
+         reserving its height and squeezes the cards next to it (the ad stays
+         mounted inside, so the size measurement does not loop) */
+      :has(> .go-ad-wrapper) {
+        height: 0 !important;
+        max-height: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+      }
       /* Space below the header, where the top banner ad used to be */
       #back-to-top-anchor {
         margin-bottom: 8px;
