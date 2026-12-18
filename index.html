@@ -62,15 +62,88 @@
       async
       src="//gc.zgo.at/count.js"
     ></script>
-    <!-- Unofficial preview: notice shown when the page opens -->
+    <!-- Unofficial preview: notice shown when the page opens, and kept below
+         the header where the top banner ad used to be -->
+    <style id="preview-notice-style">
+      #preview-notice {
+        box-sizing: border-box;
+        width: calc(100% - 16px);
+        max-width: 1000px;
+        margin: 0 auto 8px;
+        padding: 8px 16px;
+        border: 1px solid rgba(255, 167, 38, 0.5);
+        border-radius: 8px;
+        background: rgba(255, 167, 38, 0.12);
+        color: #fff;
+        font-family: Roboto, Helvetica, Arial, sans-serif;
+        font-size: 14px;
+        line-height: 1.5;
+        text-align: center;
+      }
+      #preview-notice p {
+        margin: 0;
+      }
+      #preview-notice a {
+        color: #ffb74d;
+        font-weight: bold;
+        font-family: inherit;
+        font-size: inherit;
+      }
+      #preview-notice p + p {
+        margin-top: 4px;
+      }
+    </style>
     <script>
-      window.addEventListener('load', function () {
-        alert(
-          'This is not an official version from frzyc and his team. It is only temporarily available while PRs #3365 and #3367 are not merged.\n\n' +
-            'As this is a WIP from non-official contributors made with Claude Code, take the values with a grain of salt.\n\n' +
-            'All credits to frzyc and his team for the Optimizer and joebartym for the 7.3 data. The weapon optimizer is my contribution (mathiasbaldissera).'
-        )
-      })
+      ;(function () {
+        var paragraphs = [
+          'This is not an official version from frzyc and his team. It is only temporarily available while PRs #3365 and #3367 are not merged.',
+          'As this is a WIP from non-official contributors made with Claude Code, take the values with a grain of salt.',
+          'All credits to frzyc and his team for the Optimizer and joebartym for the 7.3 data. The weapon optimizer is my contribution (mathiasbaldissera).',
+        ]
+        var links = [
+          ['Official version', 'https://frzyc.github.io/genshin-optimizer/'],
+          ['frzyc on GitHub', 'https://github.com/frzyc/genshin-optimizer'],
+        ]
+        window.addEventListener('load', function () {
+          alert(
+            paragraphs
+              .concat(
+                links.map(function (l) {
+                  return l[0] + ': ' + l[1]
+                })
+              )
+              .join('\n\n')
+          )
+        })
+        // React re-renders the header, so put the notice back right after it
+        // whenever it is missing or moved
+        var notice = document.createElement('div')
+        notice.id = 'preview-notice'
+        paragraphs.forEach(function (text) {
+          var p = document.createElement('p')
+          p.textContent = text
+          notice.appendChild(p)
+        })
+        var linksP = document.createElement('p')
+        links.forEach(function (l, i) {
+          if (i) linksP.appendChild(document.createTextNode(' · '))
+          var a = document.createElement('a')
+          a.href = l[1]
+          a.textContent = l[0]
+          a.target = '_blank'
+          a.rel = 'noopener'
+          linksP.appendChild(a)
+        })
+        notice.appendChild(linksP)
+        function placeNotice() {
+          var anchor = document.getElementById('back-to-top-anchor')
+          if (anchor && anchor.nextSibling !== notice) anchor.after(notice)
+        }
+        new MutationObserver(placeNotice).observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+        })
+      })()
     </script>
   </head>
   <body class="notranslate">
